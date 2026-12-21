@@ -1,0 +1,8 @@
+# Optional deep-learning dependencies for YOLOv8 vehicle detection & custom damage weights.
+# Install inside backend/.venv with:
+#   uv pip install -r backend/requirements-yolo.txt
+ultralytics>=8.3.0
+# Optional real OBD-II adapter support (ELM327 USB/Bluetooth):
+# obd>=0.7.2
+# Optional MQTT client for ESP32 sensor nodes:
+# paho-mqtt>=2.1.0

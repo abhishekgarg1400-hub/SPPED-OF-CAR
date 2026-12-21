@@ -1,0 +1,39 @@
+# Python & virtual environment
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# Local SQLite database & generated media uploads/reports
+backend/autoguard.db
+backend/autoguard.db-journal
+backend/media/uploads/*
+backend/media/annotated/*
+backend/media/reports/*
+!backend/media/.gitkeep
+
+# Optional large ML weights
+*.pt
+*.onnx
+*.pth
+
+# Node & frontend build output
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+*.log
+
+# Environment secrets
+.env
+backend/.env
+frontend/.env.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.vercel/

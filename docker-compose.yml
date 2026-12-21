@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: autoguard-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-autoguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-autoguard}
+      POSTGRES_DB: ${POSTGRES_DB:-autoguard}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoguard -d autoguard"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: autoguard-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-autoguard}:${POSTGRES_PASSWORD:-autoguard}@postgres:5432/${POSTGRES_DB:-autoguard}
+      SECRET_KEY: ${SECRET_KEY:-autoguard-ai-docker-secret-change-me}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:80,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/media:/app/media
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: autoguard-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:

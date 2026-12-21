@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#131622] text-slate-100 font-sans;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 62% 28%, rgba(92, 141, 255, 0.11), transparent 65%),
+      radial-gradient(ellipse 45% 40% at 15% 10%, rgba(79, 114, 210, 0.06), transparent 60%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #131622;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2b3145;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5c8dff;
+  }
+}
+
+@layer components {
+  .ag-card {
+    @apply relative bg-[#1B1F2E]/95 border border-white/[0.06] rounded-[22px] p-5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] transition-all duration-200;
+  }
+  .ag-card:hover {
+    @apply border-white/[0.11];
+  }
+  .ag-card-hud {
+    @apply relative overflow-hidden rounded-[26px] border border-white/[0.06] bg-gradient-to-br from-[#191E2D] via-[#151926] to-[#121521] p-5 sm:p-7 shadow-[0_16px_48px_rgba(0,0,0,0.35)];
+  }
+  .ag-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5C8DFF] via-[#6B97FF] to-[#87B1FF] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_8px_28px_rgba(92,141,255,0.38)];
+  }
+  .ag-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-[#23283A]/85 px-4 py-2 text-xs font-medium text-slate-200 hover:bg-[#2C3248] hover:border-white/20 transition-all disabled:opacity-50;
+  }
+  .ag-input {
+    @apply w-full rounded-xl border border-white/10 bg-[#121521] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-[#5C8DFF] focus:outline-none focus:ring-2 focus:ring-[#5C8DFF]/25;
+  }
+  .ag-label {
+    @apply block text-xs font-medium text-slate-400 mb-1.5;
+  }
+  /* Concentric subtle dotted floor behind the 3D vehicle */
+  .diagnostic-dot-floor {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+    background-size: 16px 16px;
+    mask-image: radial-gradient(ellipse 52% 42% at 50% 62%, black 25%, transparent 74%);
+    -webkit-mask-image: radial-gradient(ellipse 52% 42% at 50% 62%, black 25%, transparent 74%);
+  }
+}
+
+@keyframes hudPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.1;
+  }
+}
+
+.animate-hud-pulse {
+  animation: hudPulse 2.3s ease-in-out infinite;
+}
+
+@keyframes scanBeam {
+  0% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.6s ease-in-out infinite;
+}
